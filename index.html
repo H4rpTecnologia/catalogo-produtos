@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Produtos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Catálogo de Produtos</h1>
+    <span id="info-total" class="info"></span>
+  </header>
+
+  <main>
+    <section id="grade" class="grade" aria-label="Imagens do catálogo"></section>
+    <nav id="paginacao" class="paginacao" aria-label="Paginação"></nav>
+  </main>
+
+  <!-- Visualizador em tela cheia -->
+  <div id="visualizador" class="visualizador" hidden>
+    <div class="vis-trilho" id="vis-trilho"></div>
+    <div class="vis-barra">
+      <span id="vis-contador"></span>
+      <span id="vis-legenda" class="vis-legenda"></span>
+      <button id="vis-fechar" class="vis-fechar" aria-label="Fechar">✕</button>
+    </div>
+    <button id="vis-anterior" class="vis-seta vis-seta-cima" aria-label="Imagem anterior">▲</button>
+    <button id="vis-proxima" class="vis-seta vis-seta-baixo" aria-label="Próxima imagem">▼</button>
+    <div class="vis-dica">Role a rodinha do mouse ou use ↑ ↓ para navegar · Esc para sair</div>
+  </div>
+
+  <script src="js/imagens.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

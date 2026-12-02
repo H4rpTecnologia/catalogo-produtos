@@ -4,33 +4,82 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catálogo de Produtos</title>
+  <link rel="stylesheet" href="css/fontes.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <script src="js/arte.js"></script>
+  <script src="js/temas.js"></script>
 </head>
 <body>
+  <!-- Decoração da página -->
+  <div class="torre torre-esq" data-arte="torre" aria-hidden="true"></div>
+  <div class="torre torre-dir" data-arte="torre" aria-hidden="true"></div>
+  <div class="particulas" aria-hidden="true"></div>
+
   <header class="topo">
-    <h1>Catálogo de Produtos</h1>
-    <span id="info-total" class="info"></span>
+    <div class="pendente pendente-esq" data-arte="pendente" aria-hidden="true"></div>
+    <div class="pendente pendente-dir" data-arte="pendente" aria-hidden="true"></div>
+    <div class="topo-centro">
+      <nav class="menu" aria-label="Menu">
+        <a href="index.html" aria-current="page">Catálogo</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="topo-icone" data-arte="icone" aria-hidden="true"></div>
+      <h1>Catálogo de Produtos</h1>
+      <p id="frase" class="frase"></p>
+      <button id="abrir-temas" class="abrir-temas" type="button" aria-haspopup="dialog">
+        <span class="icone-tema" aria-hidden="true"></span>
+        <span>Tema: <strong id="nome-tema"></strong></span>
+      </button>
+    </div>
+    <div class="guirlanda" aria-hidden="true"></div>
   </header>
 
   <main>
+    <p id="info-total" class="info"></p>
     <section id="grade" class="grade" aria-label="Imagens do catálogo"></section>
     <nav id="paginacao" class="paginacao" aria-label="Paginação"></nav>
   </main>
 
+  <footer class="rodape" data-arte="cena" aria-hidden="true"></footer>
+
+  <!-- Escolha de tema -->
+  <dialog id="painel-temas" class="painel-temas" aria-labelledby="titulo-temas">
+    <div class="painel-topo">
+      <h2 id="titulo-temas">Escolha um tema</h2>
+      <button id="fechar-temas" class="fechar-temas" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div id="lista-temas"></div>
+  </dialog>
+
   <!-- Visualizador em tela cheia -->
   <div id="visualizador" class="visualizador" hidden>
+    <div class="vis-cenario" aria-hidden="true">
+      <div class="vis-cena" data-arte="cena"></div>
+      <div class="particulas"></div>
+      <div class="vis-lateral vis-lateral-esq">
+        <div class="vis-pendente" data-arte="pendente"></div>
+        <div class="vis-torre" data-arte="torre"></div>
+      </div>
+      <div class="vis-lateral vis-lateral-dir">
+        <div class="vis-pendente" data-arte="pendente"></div>
+        <div class="vis-torre" data-arte="torre"></div>
+      </div>
+      <div class="guirlanda"></div>
+    </div>
     <div class="vis-trilho" id="vis-trilho"></div>
     <div class="vis-barra">
       <span id="vis-contador"></span>
       <span id="vis-legenda" class="vis-legenda"></span>
-      <button id="vis-fechar" class="vis-fechar" aria-label="Fechar">✕</button>
     </div>
+    <button id="vis-fechar" class="vis-fechar" aria-label="Fechar">✕</button>
     <button id="vis-anterior" class="vis-seta vis-seta-cima" aria-label="Imagem anterior">▲</button>
     <button id="vis-proxima" class="vis-seta vis-seta-baixo" aria-label="Próxima imagem">▼</button>
     <div class="vis-dica">Role a rodinha do mouse ou use ↑ ↓ para navegar · Esc para sair</div>
   </div>
 
   <script src="js/imagens.js"></script>
+  <script src="js/armazem.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,126 @@
+/* Página de administração. Usa as cores do tema escolhido. */
+.pagina-admin main { --largura: 1040px; max-width: 1072px; }
+.pagina-admin .topo { padding-bottom: 62px; }
+
+.cartao-admin {
+  margin: 0 0 22px;
+  padding: 22px;
+  border: 2px solid var(--borda);
+  border-radius: 20px;
+  background: var(--cartao);
+  box-shadow: 0 8px 22px var(--sombra);
+}
+.cartao-admin h2 { margin: 0 0 14px; font-family: var(--fonte-titulo); font-weight: var(--peso-titulo, 400); font-size: 1.6rem; }
+.aviso { font-weight: 700; }
+
+.pagina-admin main :is(input, textarea, select) {
+  padding: 8px 10px;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  background: var(--cartao);
+  color: var(--texto);
+  font: inherit;
+}
+.pagina-admin main :is(.ferramentas, .barra-salvar) :is(button, a) {
+  padding: 9px 16px;
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  background: var(--cartao);
+  color: var(--texto);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pagina-admin main :is(.ferramentas, .barra-salvar) :is(button, a):hover { border-color: var(--destaque); }
+
+/* ---------- Importar ---------- */
+.soltar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 34px 16px;
+  border: 3px dashed var(--borda);
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+.soltar:hover, .soltar.sobre, .soltar:focus-within { border-color: var(--destaque); }
+.soltar span { color: var(--suave); font-size: .9rem; }
+.pagina-admin main .soltar input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.linha-campo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+
+/* ---------- Abas ---------- */
+.abas { display: flex; gap: 8px; margin-bottom: 16px; }
+.abas button { flex: 1; padding: 12px; border: 2px solid var(--borda); border-radius: 12px; background: none; font-weight: 800; cursor: pointer; }
+.abas button[aria-selected="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.ferramentas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.ferramentas p { flex: 1 1 300px; margin: 0; color: var(--suave); }
+.sem-produtos { grid-column: 1 / -1; margin: 0; padding: 40px 0; text-align: center; color: var(--suave); }
+
+/* ---------- Ordem ---------- */
+.grade-ordem { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.divisor { grid-column: 1 / -1; margin: 8px 0 0; font-size: 1rem; color: var(--suave); }
+.cartao-ordem { position: relative; min-width: 0; padding: 8px; border: 2px solid var(--borda); border-radius: 14px; cursor: grab; }
+.cartao-ordem.arrastando { opacity: .4; }
+.cartao-ordem.alvo-antes { box-shadow: -8px 0 0 -2px var(--destaque); }
+.cartao-ordem.alvo-depois { box-shadow: 8px 0 0 -2px var(--destaque); }
+.cartao-ordem img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--borda); }
+.cartao-ordem .nome { display: block; margin: 6px 0; font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acoes { display: flex; gap: 4px; }
+.acoes button, .cartao-ordem .remover { border: 2px solid var(--borda); border-radius: 8px; background: var(--cartao); cursor: pointer; }
+.acoes button { flex: 0 0 34px; padding: 0; }
+.acoes button:disabled { opacity: .4; cursor: default; }
+.pagina-admin main .acoes input { flex: 1; min-width: 0; padding: 5px 2px; text-align: center; appearance: textfield; }
+.acoes input::-webkit-inner-spin-button { display: none; }
+.cartao-ordem .remover { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; }
+.cartao-ordem .nova { position: absolute; top: 14px; left: 14px; padding: 2px 10px; border-radius: 999px; background: var(--destaque); color: var(--sobre-destaque); font-size: .75rem; font-weight: 800; }
+
+/* ---------- Informações ---------- */
+.lista-info { display: grid; gap: 12px; }
+.linha-info { display: grid; grid-template-columns: 34px 92px 150px 1fr; gap: 14px; align-items: center; padding: 12px; border: 2px solid var(--borda); border-radius: 14px; }
+.linha-info > .numero { text-align: center; font-weight: 800; color: var(--suave); }
+.linha-info > img { width: 92px; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--borda); }
+.chave { display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
+.chave input { width: 20px; height: 20px; accent-color: var(--destaque); }
+.campos { display: grid; grid-template-columns: 1fr 150px; gap: 8px 12px; min-width: 0; }
+.campo { display: grid; gap: 3px; min-width: 0; font-size: .82rem; font-weight: 700; color: var(--suave); align-content: start; }
+.pagina-admin main .campo :is(input, textarea) { width: 100%; font-size: 1rem; font-weight: 400; scroll-margin: 20px 0 130px; /* fora da barra de salvar */ }
+.campo textarea { resize: vertical; }
+.campo-descricao, .so-imagem { grid-column: 1 / -1; }
+.so-imagem { margin: 0; color: var(--suave); overflow-wrap: anywhere; }
+.pagina-admin main [aria-invalid="true"] { border-color: #d11f2f; outline: 1px solid #d11f2f; }
+.erro-campo { padding: 1px 8px; border-radius: 6px; background: #b3121f; color: #fff; }
+.erro-campo:empty { display: none; }
+
+/* ---------- Salvar ---------- */
+.barra-salvar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 2px solid var(--borda);
+  border-radius: 16px;
+  background: var(--cartao);
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.barra-salvar p { flex: 1 1 240px; margin: 0; font-weight: 700; }
+.barra-salvar p.erro { padding: 6px 12px; border-radius: 8px; background: #b3121f; color: #fff; }
+.pagina-admin main .barra-salvar .principal { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); }
+.barra-salvar .principal:disabled { opacity: .5; cursor: default; }
+main[inert] { opacity: .75; }
+
+@media (max-width: 800px) {
+  .grade-ordem { grid-template-columns: repeat(3, 1fr); }
+  .linha-info { grid-template-columns: 28px 72px 1fr; }
+  .linha-info > img { width: 72px; }
+  .campos { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .grade-ordem { grid-template-columns: repeat(2, 1fr); }
+  .cartao-admin { padding: 14px; }
+}

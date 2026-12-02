@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Catálogo de Produtos</title>
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/temas.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/arte.js"></script>
+  <script src="js/temas.js"></script>
+</head>
+<body class="pagina-admin">
+  <div class="torre torre-esq" data-arte="torre" aria-hidden="true"></div>
+  <div class="torre torre-dir" data-arte="torre" aria-hidden="true"></div>
+  <div class="particulas" aria-hidden="true"></div>
+
+  <header class="topo">
+    <div class="pendente pendente-esq" data-arte="pendente" aria-hidden="true"></div>
+    <div class="pendente pendente-dir" data-arte="pendente" aria-hidden="true"></div>
+    <div class="topo-centro">
+      <nav class="menu" aria-label="Menu">
+        <a href="index.html">Catálogo</a>
+        <a href="admin.html" aria-current="page">Admin</a>
+      </nav>
+      <div class="topo-icone" data-arte="icone" aria-hidden="true"></div>
+      <h1>Administração</h1>
+      <p id="frase" class="frase"></p>
+      <button id="abrir-temas" class="abrir-temas" type="button" aria-haspopup="dialog">
+        <span class="icone-tema" aria-hidden="true"></span>
+        <span>Tema: <strong id="nome-tema"></strong></span>
+      </button>
+    </div>
+    <div class="guirlanda" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <p id="aviso-navegador" class="cartao-admin aviso" hidden>
+      Neste navegador, o catálogo fica salvo só aqui, neste computador. Limpar os dados do navegador apaga o que foi salvo.
+      Para publicar ou ter uma cópia, use "Baixar para publicar".
+    </p>
+
+    <section class="cartao-admin" aria-labelledby="t-importar">
+      <h2 id="t-importar">Importar imagens</h2>
+      <label id="soltar" class="soltar">
+        <input id="arquivos" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.avif">
+        <strong>Arraste as imagens para cá ou clique para escolher</strong>
+        <span>Pode selecionar várias de uma vez (jpg, png, webp, gif ou avif)</span>
+      </label>
+      <label class="linha-campo">As novas imagens entram como
+        <select id="modo-novas" autocomplete="off">
+          <option value="imagem">somente imagem</option>
+          <option value="info">com título, descrição e valor</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="cartao-admin" aria-label="Produtos">
+      <div class="abas" role="tablist">
+        <button id="aba-ordem" type="button" role="tab" aria-controls="painel-ordem" aria-selected="true">1. Ordem</button>
+        <button id="aba-info" type="button" role="tab" aria-controls="painel-info" aria-selected="false">2. Informações</button>
+      </div>
+
+      <div id="painel-ordem" role="tabpanel" aria-labelledby="aba-ordem">
+        <div class="ferramentas">
+          <p>Arraste para mudar a ordem, use as setas ou digite a posição.</p>
+          <button type="button" id="ordenar-nome">Ordenar por nome</button>
+          <button type="button" id="ordenar-data">Novas por data</button>
+          <button type="button" id="inverter">Inverter</button>
+        </div>
+        <div id="grade-ordem" class="grade-ordem"></div>
+      </div>
+
+      <div id="painel-info" role="tabpanel" aria-labelledby="aba-info" hidden>
+        <div class="ferramentas">
+          <p>Enter pula para o próximo produto. Também dá para colar do Excel as colunas título, descrição e valor.</p>
+          <button type="button" id="todos-info">Todos com informações</button>
+          <button type="button" id="todos-imagem">Todos somente imagem</button>
+        </div>
+        <div id="lista-info" class="lista-info"></div>
+      </div>
+    </section>
+
+    <div class="barra-salvar">
+      <p id="situacao" role="status"></p>
+      <button type="button" id="desfazer" hidden>Desfazer</button>
+      <a id="ver-catalogo" href="index.html" hidden>Ver catálogo</a>
+      <button type="button" id="baixar" hidden>Baixar para publicar</button>
+      <button type="button" id="salvar" class="principal">Salvar no catálogo</button>
+    </div>
+  </main>
+
+  <footer class="rodape" data-arte="cena" aria-hidden="true"></footer>
+
+  <dialog id="painel-temas" class="painel-temas" aria-labelledby="titulo-temas">
+    <div class="painel-topo">
+      <h2 id="titulo-temas">Escolha um tema</h2>
+      <button id="fechar-temas" class="fechar-temas" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <div id="lista-temas"></div>
+  </dialog>
+
+  <script src="js/imagens.js"></script>
+  <script src="js/armazem.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

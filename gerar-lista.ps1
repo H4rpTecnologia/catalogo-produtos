@@ -1,6 +1,14 @@
 # Gera js/imagens.js com todas as imagens da pasta "imagens" (ordem alfabética/natural).
-# Uso:  .\gerar-lista.ps1
+# Uso:  .\gerar-lista.ps1   (use -Forcar para refazer uma lista salva pelo Admin)
+param([switch]$Forcar)
 $raiz = $PSScriptRoot
+
+# A lista do Admin guarda ordem, titulos, descricoes e valores: nao sobrescrever sem querer.
+$listaAtual = Join-Path $raiz "js\imagens.js"
+if (-not $Forcar -and (Test-Path $listaAtual) -and ((Get-Content $listaAtual -TotalCount 1) -like "// Gerado pelo Admin*")) {
+  Write-Warning "A lista foi salva pelo Admin e nao foi alterada. Importe novas imagens pelo admin.html (ou use -Forcar, que apaga ordem e informacoes)."
+  exit 1
+}
 $pasta = Join-Path $raiz "imagens"
 if (-not (Test-Path $pasta)) { New-Item -ItemType Directory $pasta | Out-Null }
 

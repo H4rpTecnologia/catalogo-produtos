@@ -1,0 +1,12 @@
+/* Fontes do Google Fonts, hospedadas aqui para o site funcionar sem internet. */
+@font-face { font-family: "Nunito"; font-weight: 400 800; font-display: swap; src: url("../fontes/nunito.woff2") format("woff2"); }
+@font-face { font-family: "Mountains of Christmas"; font-weight: 700; font-display: swap; src: url("../fontes/mountains-of-christmas.woff2") format("woff2"); }
+@font-face { font-family: "Limelight"; font-weight: 400; font-display: swap; src: url("../fontes/limelight.woff2") format("woff2"); }
+@font-face { font-family: "Pacifico"; font-weight: 400; font-display: swap; src: url("../fontes/pacifico.woff2") format("woff2"); }
+@font-face { font-family: "Chewy"; font-weight: 400; font-display: swap; src: url("../fontes/chewy.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel Decorative"; font-weight: 700; font-display: swap; src: url("../fontes/cinzel-decorative.woff2") format("woff2"); }
+@font-face { font-family: "Great Vibes"; font-weight: 400; font-display: swap; src: url("../fontes/great-vibes.woff2") format("woff2"); }
+@font-face { font-family: "Rye"; font-weight: 400; font-display: swap; src: url("../fontes/rye.woff2") format("woff2"); }
+@font-face { font-family: "Abril Fatface"; font-weight: 400; font-display: swap; src: url("../fontes/abril-fatface.woff2") format("woff2"); }
+@font-face { font-family: "Creepster"; font-weight: 400; font-display: swap; src: url("../fontes/creepster.woff2") format("woff2"); }
+@font-face { font-family: "Bebas Neue"; font-weight: 400; font-display: swap; src: url("../fontes/bebas-neue.woff2") format("woff2"); }

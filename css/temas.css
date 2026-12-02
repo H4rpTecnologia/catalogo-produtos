@@ -1,0 +1,490 @@
+/* Cada tema define cores, fonte e disposição das 10 imagens da página.
+   As ilustrações ficam em js/arte.js. Deslocamentos usam "rotate", "translate"
+   e "margin" (e não "transform") para não conflitar com o hover de .item. */
+
+/* ---------- Cores e fontes ---------- */
+:root, [data-tema="padrao"] {
+  --largura: 1040px;
+  --fundo: linear-gradient(#f5f7ff, #e9edff);
+  --hero: linear-gradient(120deg, #3346c9, #6c4bd8 60%, #23789a);
+  --hero-texto: #fff;
+  --hero-sombra: rgba(0,0,0,.25);
+  --vis-fundo: linear-gradient(160deg, #1d2450, #3b2f7a 60%, #1c5d7a);
+  --cartao: #fff; --texto: #1d2442; --suave: #56607f; --borda: #d9dff5; --destaque: #3f55dd; --sobre-destaque: #fff;
+  --sombra: rgba(40,50,120,.16);
+  --fonte-titulo: Nunito, sans-serif; --peso-titulo: 800;
+}
+[data-tema="natal"] {
+  --fundo: radial-gradient(circle at 50% 0, #1c6a4c, #0c3527 70%);
+  --hero: radial-gradient(circle at 50% 120%, #d0313f, #8d1220 70%);
+  --hero-texto: #fff6e0;
+  --vis-fundo: radial-gradient(circle at 50% 45%, #2a7d5c, #0b3024 75%);
+  --cartao: #fffaf0; --texto: #4a1218; --suave: #74483f; --borda: #e2bf6a; --destaque: #b3202c; --sobre-destaque: #fff;
+  --sombra: rgba(0,0,0,.35);
+  --fonte-titulo: "Mountains of Christmas", cursive; --peso-titulo: 700;
+}
+[data-tema="anonovo"] {
+  --fundo: radial-gradient(circle at 50% 10%, #1f2b66, #080d26 75%);
+  --hero: linear-gradient(#05081c, #18225a);
+  --hero-texto: #f9e2a6;
+  --hero-sombra: rgba(244,210,122,.45);
+  --vis-fundo: radial-gradient(circle at 50% 50%, #28357a, #060a20 75%);
+  --cartao: #10183f; --texto: #f9eccb; --suave: #cdbf97; --borda: #d9b24c; --destaque: #f0c75e; --sobre-destaque: #10183f;
+  --sombra: rgba(0,0,0,.5);
+  --fonte-titulo: Limelight, serif; --peso-titulo: 400;
+}
+[data-tema="carnaval"] {
+  --fundo: linear-gradient(160deg, #ffe9f6, #fff6cf 50%, #d6fbf2);
+  --hero: linear-gradient(110deg, #7209b7, #d6136f 50%, #c94a00);
+  --hero-texto: #fff;
+  --hero-sombra: rgba(0,0,0,.25);
+  --vis-fundo: radial-gradient(circle at 50% 50%, #a52bd0, #3c096c 75%);
+  --cartao: #fff; --texto: #3c0d63; --suave: #6f4590; --borda: #ffbe0b; --destaque: #c9116a; --sobre-destaque: #fff;
+  --sombra: rgba(90,20,140,.25);
+  --fonte-titulo: Pacifico, cursive; --peso-titulo: 400;
+}
+[data-tema="pascoa"] {
+  --fundo: linear-gradient(#f3ecfb, #fdf3e4 60%, #e9f6e2);
+  --hero: linear-gradient(120deg, #dcc7f5, #fbd3e0 50%, #fdf0c0);
+  --hero-texto: #56306f;
+  --hero-sombra: rgba(255,255,255,.8);
+  --vis-fundo: radial-gradient(circle at 50% 40%, #fff6fb, #d9c5f2 80%);
+  --cartao: #fffdf7; --texto: #4a2c5e; --suave: #6d5480; --borda: #dccbec; --destaque: #8a4fb5; --sobre-destaque: #fff;
+  --sombra: rgba(74,44,94,.18);
+  --fonte-titulo: Chewy, cursive; --peso-titulo: 400;
+}
+[data-tema="maes"] {
+  --fundo: linear-gradient(#fdf4f1, #fbe6e6);
+  --hero: radial-gradient(circle at 50% 100%, #fffaf6, #f6cfd6 80%);
+  --hero-texto: #8a2f4f;
+  --hero-sombra: rgba(255,255,255,.9);
+  --vis-fundo: radial-gradient(circle at 50% 45%, #fff8f4, #eeb9c5 85%);
+  --cartao: #fffdfb; --texto: #6b2a42; --suave: #8a5366; --borda: #eac3b4; --destaque: #b8456d; --sobre-destaque: #fff;
+  --sombra: rgba(140,60,80,.18);
+  --fonte-titulo: "Great Vibes", cursive; --peso-titulo: 400;
+}
+[data-tema="namorados"] {
+  --fundo: radial-gradient(circle at 50% 20%, #ffe9ee, #f9c0cd);
+  --hero: radial-gradient(circle at 50% 120%, #e2406f, #a30d45 75%);
+  --hero-texto: #fff0f3;
+  --hero-sombra: rgba(0,0,0,.25);
+  --vis-fundo: radial-gradient(circle at 50% 45%, #e8497a, #6d0830 80%);
+  --cartao: #fff; --texto: #5b1226; --suave: #83465a; --borda: #f0a9ba; --destaque: #c2185b; --sobre-destaque: #fff;
+  --sombra: rgba(91,18,38,.22);
+  --fonte-titulo: "Great Vibes", cursive; --peso-titulo: 400;
+}
+[data-tema="junina"] {
+  --fundo: linear-gradient(#1f2a5c, #2d2358 60%, #5b2a3c);
+  --hero: linear-gradient(#131a44, #3a2a66);
+  --hero-texto: #ffe7b0;
+  --hero-sombra: rgba(0,0,0,.4);
+  --vis-fundo: radial-gradient(circle at 50% 70%, #9c4a2a, #1b2352 70%);
+  --cartao: #fff6e0; --texto: #4a2410; --suave: #6f4a33; --borda: #e0b878; --destaque: #c2410c; --sobre-destaque: #fff;
+  --sombra: rgba(0,0,0,.35);
+  --fonte-titulo: Rye, serif; --peso-titulo: 400;
+}
+[data-tema="pais"] {
+  --fundo: repeating-linear-gradient(90deg, #22404d 0 38px, #1e3945 38px 76px);
+  --hero: linear-gradient(#16303c, #27505f);
+  --hero-texto: #f7dca4;
+  --hero-sombra: rgba(0,0,0,.4);
+  --vis-fundo: radial-gradient(circle at 50% 45%, #3a6a7a, #122730 80%);
+  --cartao: #fbf3e4; --texto: #33231a; --suave: #66503f; --borda: #9b6a3c; --destaque: #a5471f; --sobre-destaque: #fff;
+  --sombra: rgba(0,0,0,.4);
+  --fonte-titulo: "Abril Fatface", serif; --peso-titulo: 400;
+}
+[data-tema="criancas"] {
+  --fundo: linear-gradient(#bfeaff, #eafaff 60%, #e9f9dc);
+  --hero: linear-gradient(#57bff0, #a9e4ff);
+  --hero-texto: #063a4f;
+  --hero-sombra: rgba(255,255,255,.8);
+  --vis-fundo: radial-gradient(circle at 50% 40%, #e9faff, #5cc3f2 85%);
+  --cartao: #fff; --texto: #073b4c; --suave: #3d6675; --borda: #ffd166; --destaque: #d62a56; --sobre-destaque: #fff;
+  --sombra: rgba(10,80,120,.2);
+  --fonte-titulo: Chewy, cursive; --peso-titulo: 400;
+}
+[data-tema="halloween"] {
+  --fundo: radial-gradient(circle at 50% 10%, #6a3a91, #22123a 70%);
+  --hero: linear-gradient(#160b26, #4a1f6b);
+  --hero-texto: #ff9a3c;
+  --hero-sombra: rgba(255,120,20,.5);
+  --vis-fundo: radial-gradient(circle at 50% 55%, #c9591b, #2a1245 70%);
+  --cartao: #2a1840; --texto: #ffe3c2; --suave: #d3b3e8; --borda: #f58a2b; --destaque: #f58a2b; --sobre-destaque: #1a0d28;
+  --sombra: rgba(0,0,0,.5);
+  --fonte-titulo: Creepster, cursive; --peso-titulo: 400;
+}
+[data-tema="blackfriday"] {
+  --fundo: radial-gradient(circle at 50% 0, #2c2c2c, #0a0a0a 70%);
+  --hero: linear-gradient(120deg, #000, #3b0505 60%, #000);
+  --hero-texto: #ffd60a;
+  --hero-sombra: rgba(225,6,0,.6);
+  --vis-fundo: radial-gradient(circle at 50% 50%, #6b0a0a, #0a0a0a 70%);
+  --cartao: #1a1a1a; --texto: #fff; --suave: #c9c9c9; --borda: #ffd60a; --destaque: #ffd60a; --sobre-destaque: #111;
+  --sombra: rgba(0,0,0,.6);
+  --fonte-titulo: "Bebas Neue", sans-serif; --peso-titulo: 400;
+}
+[data-tema="religioso"] {
+  --fundo: linear-gradient(#f8f0de, #ecdcb8);
+  --hero: radial-gradient(circle at 50% 0, #8f3550, #43142a 80%);
+  --hero-texto: #f7e2a8;
+  --hero-sombra: rgba(0,0,0,.35);
+  --vis-fundo: radial-gradient(circle at 50% 35%, #f4dca0, #6d2a42 75%);
+  --cartao: #fffaf0; --texto: #46202a; --suave: #70525a; --borda: #c9a24a; --destaque: #7b2338; --sobre-destaque: #fff;
+  --sombra: rgba(70,32,42,.22);
+  --fonte-titulo: "Cinzel Decorative", serif; --peso-titulo: 700;
+}
+[data-tema="primavera"] {
+  --fundo: linear-gradient(#e6f7ff, #fff3f7 50%, #e8f7dc);
+  --hero: linear-gradient(120deg, #9adfff, #ffd0e0 60%, #fff0b8);
+  --hero-texto: #1f5a3a;
+  --hero-sombra: rgba(255,255,255,.9);
+  --vis-fundo: radial-gradient(circle at 50% 40%, #fffdf2, #a9dcf2 85%);
+  --cartao: #fff; --texto: #234a33; --suave: #4f6f5b; --borda: #ffb3c9; --destaque: #c73e6b; --sobre-destaque: #fff;
+  --sombra: rgba(40,90,60,.18);
+  --fonte-titulo: Pacifico, cursive; --peso-titulo: 400;
+}
+[data-tema="verao"] {
+  --fundo: linear-gradient(#cdf3fb, #eafaf8 50%, #fbeecb);
+  --hero: linear-gradient(#2fb5e0, #9fe6f2);
+  --hero-texto: #06384a;
+  --hero-sombra: rgba(255,255,255,.8);
+  --vis-fundo: linear-gradient(#58c9ef, #c9f2f5 60%, #fbe6ae);
+  --cartao: #fffdf6; --texto: #0b4252; --suave: #3f6873; --borda: #ffc63a; --destaque: #c23f1a; --sobre-destaque: #fff;
+  --sombra: rgba(10,80,100,.22);
+  --fonte-titulo: Pacifico, cursive; --peso-titulo: 400;
+}
+[data-tema="outono"] {
+  --fundo: linear-gradient(#fbeed6, #f0cf9b);
+  --hero: linear-gradient(120deg, #7a2d12, #a84e18 60%, #8a5a14);
+  --hero-texto: #ffedcc;
+  --hero-sombra: rgba(0,0,0,.3);
+  --vis-fundo: radial-gradient(circle at 50% 40%, #f0b86a, #6b2f12 80%);
+  --cartao: #fffaf0; --texto: #4f2410; --suave: #76503a; --borda: #d99a4e; --destaque: #a53c12; --sobre-destaque: #fff;
+  --sombra: rgba(90,40,10,.25);
+  --fonte-titulo: "Abril Fatface", serif; --peso-titulo: 400;
+}
+[data-tema="inverno"] {
+  --fundo: linear-gradient(#9ccbe8, #f3faff);
+  --hero: linear-gradient(#16507c, #3f86b3);
+  --hero-texto: #fff;
+  --hero-sombra: rgba(0,40,80,.35);
+  --vis-fundo: linear-gradient(#1b4a78, #7fbce0 70%, #d9effb);
+  --cartao: #fff; --texto: #17405e; --suave: #4a6b82; --borda: #a9d6ee; --destaque: #1c6ea4; --sobre-destaque: #fff;
+  --sombra: rgba(20,70,110,.2);
+  --fonte-titulo: "Cinzel Decorative", serif; --peso-titulo: 700;
+}
+html:is([data-tema="maes"], [data-tema="namorados"]) .topo h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: 1; }
+html[data-tema="blackfriday"] .topo h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); letter-spacing: .04em; line-height: 1; }
+html:is([data-tema="carnaval"], [data-tema="primavera"], [data-tema="verao"]) .frase { margin-top: 18px; }
+/* Neve, gosma e onda escorrem por inteiro abaixo do topo. */
+html:is([data-tema="inverno"], [data-tema="halloween"], [data-tema="verao"]) .topo .guirlanda { bottom: -59px; }
+/* Letra do painel de informações: fontes finas maiores, fontes largas menores. */
+html:is([data-tema="maes"], [data-tema="namorados"]) { --escala-info: 1.35; }
+html[data-tema="blackfriday"] { --escala-info: 1.25; }
+html:is([data-tema="natal"], [data-tema="halloween"]) { --escala-info: 1.12; }
+html[data-tema="halloween"] .vis-info { letter-spacing: .04em; }
+html:is([data-tema="junina"], [data-tema="anonovo"], [data-tema="religioso"], [data-tema="inverno"], [data-tema="carnaval"], [data-tema="primavera"], [data-tema="verao"]) { --escala-info: .9; }
+html[data-tema="padrao"] :is(.item, .paginacao .ativo)::before { display: none; }
+
+/* ---------- Natal: árvore de presentes (1-2-3-4) ---------- */
+[data-tema="natal"] { --largura: 920px; }
+[data-tema="natal"] .grade { grid-template-columns: repeat(8, 1fr); gap: 34px 16px; position: relative; }
+[data-tema="natal"] .grade::after { /* silhueta da árvore */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -60px -40px 0;
+  background: linear-gradient(#2f9a63, #14573a);
+  clip-path: polygon(50% 0, 72% 31%, 64% 31%, 88% 62%, 80% 62%, 100% 100%, 0 100%, 20% 62%, 12% 62%, 36% 31%, 28% 31%);
+  opacity: .75;
+}
+[data-tema="natal"] .item { grid-column: auto / span 2; border-radius: 8px; }
+[data-tema="natal"] .item img { aspect-ratio: 1; border-radius: 4px; }
+[data-tema="natal"] .item:nth-child(1) { grid-column-start: 4; }
+[data-tema="natal"] .item:nth-child(2) { grid-column-start: 3; }
+[data-tema="natal"] .item:nth-child(4) { grid-column-start: 2; }
+[data-tema="natal"] .item:nth-child(7) { grid-column-start: 1; }
+[data-tema="natal"] .item:nth-child(3n + 2) { background: #c8202f; border-color: #f6d470; }
+[data-tema="natal"] .item:nth-child(3n) { background: #1c6a48; border-color: #f6d470; }
+[data-tema="natal"] .item:is(:nth-child(3n + 2), :nth-child(3n)) span { color: #fff6e0; }
+
+/* ---------- Ano Novo: roda em volta do relógio ---------- */
+[data-tema="anonovo"] .grade { display: block; position: relative; width: 100%; aspect-ratio: 1 / 1.08; container-type: inline-size; }
+[data-tema="anonovo"] .grade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 48%;
+  height: 48%;
+  background: var(--centro) center / contain no-repeat;
+  filter: drop-shadow(0 0 30px rgba(244,210,122,.45));
+}
+[data-tema="anonovo"] .item {
+  --ang: calc(var(--i) / var(--n) * 360deg - 90deg);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 19cqw;
+  border-radius: 50% 50% 18px 18px / 42% 42% 18px 18px;
+  translate: calc(-50% + cos(var(--ang)) * 39.5cqw) calc(-50% + sin(var(--ang)) * 41cqw);
+}
+[data-tema="anonovo"] .item img { aspect-ratio: 1; border-radius: 50%; }
+
+/* ---------- Carnaval: onda de serpentina ---------- */
+[data-tema="carnaval"] .grade { gap: 40px 22px; padding: 20px 0 50px; align-items: start; }
+[data-tema="carnaval"] .item {
+  border: 0;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #f72585, #ffbe0b);
+  margin-top: calc(sin(var(--i) * 72deg) * 34px);
+  margin-bottom: calc(sin(var(--i) * 72deg) * -34px);
+  rotate: calc(cos(var(--i) * 72deg) * 4deg);
+}
+[data-tema="carnaval"] .item:nth-child(4n + 2) { background: linear-gradient(160deg, #06d6a0, #3a86ff); }
+[data-tema="carnaval"] .item:nth-child(4n + 3) { background: linear-gradient(160deg, #9b5de5, #f72585); }
+[data-tema="carnaval"] .item:nth-child(4n + 4) { background: linear-gradient(160deg, #ffbe0b, #fb5607); }
+[data-tema="carnaval"] .item span { margin-top: 8px; padding: 5px 8px; border-radius: 999px; background: #fff; }
+
+/* ---------- Páscoa: ovos intercalados (3-4-3) ---------- */
+[data-tema="pascoa"] .grade { grid-template-columns: repeat(8, 1fr); gap: 34px 24px; }
+[data-tema="pascoa"] .item { grid-column: auto / span 2; padding: 0; background: none; border: 0; box-shadow: none; }
+[data-tema="pascoa"] .item img {
+  --ovo: #f4a6c0;
+  border: 10px solid var(--ovo);
+  outline: 4px dashed #fff;
+  outline-offset: -8px;
+  border-radius: 50% / 60% 60% 40% 40%;
+  box-shadow: 0 10px 22px var(--sombra);
+}
+[data-tema="pascoa"] .item:nth-child(4n + 2) img { --ovo: #7cc9b2; }
+[data-tema="pascoa"] .item:nth-child(4n + 3) img { --ovo: #f2cb55; }
+[data-tema="pascoa"] .item:nth-child(4n + 4) img { --ovo: #8fb3ee; }
+[data-tema="pascoa"] .item span { width: fit-content; max-width: 100%; margin: 10px auto 0; padding: 4px 14px; border-radius: 999px; background: var(--cartao); }
+[data-tema="pascoa"] .item:is(:nth-child(1), :nth-child(8)) { grid-column-start: 2; }
+[data-tema="pascoa"] .item:nth-child(4) { grid-column-start: 1; }
+
+/* ---------- Mães: camafeus (2-3-3-2) ---------- */
+[data-tema="maes"] { --largura: 860px; }
+[data-tema="maes"] .grade { grid-template-columns: repeat(6, 1fr); gap: 40px 34px; }
+[data-tema="maes"] .item { grid-column: auto / span 2; padding: 0; background: none; border: 0; box-shadow: none; }
+[data-tema="maes"] .item img {
+  aspect-ratio: 4 / 5;
+  border: 8px solid var(--cartao);
+  outline: 4px double #d9a78f;
+  outline-offset: 3px;
+  border-radius: 50%;
+  box-shadow: 0 12px 26px var(--sombra);
+}
+[data-tema="maes"] .item span { margin-top: 12px; }
+[data-tema="maes"] .item:is(:nth-child(1), :nth-child(9)) { grid-column-start: 2; }
+[data-tema="maes"] .item:is(:nth-child(3), :nth-child(6)) { grid-column-start: 1; }
+
+/* ---------- Namorados: polaroides em coração (4-3-2-1) ---------- */
+[data-tema="namorados"] .grade { position: relative; grid-template-columns: repeat(10, 1fr); gap: 26px 14px; }
+[data-tema="namorados"] .grade::before {
+  content: "";
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  width: 17%;
+  aspect-ratio: 1;
+  translate: -50%;
+  background: var(--centro) center / contain no-repeat;
+  animation: pulsar 1.6s ease-in-out infinite;
+}
+@keyframes pulsar { 0%, 100% { scale: 1; } 50% { scale: 1.1; } }
+@media (prefers-reduced-motion: reduce) { [data-tema="namorados"] .grade::before { animation: none; } }
+[data-tema="namorados"] .item { grid-column: auto / span 2; padding: 10px 10px 8px; border: 0; border-radius: 4px; rotate: -2.5deg; }
+[data-tema="namorados"] .item:nth-child(even) { rotate: 2.5deg; }
+[data-tema="namorados"] .item img { aspect-ratio: 1; border-radius: 2px; }
+[data-tema="namorados"] .item:nth-child(3) { grid-column-start: 7; }
+[data-tema="namorados"] .item:nth-child(5) { grid-column-start: 3; }
+[data-tema="namorados"] .item:nth-child(8) { grid-column-start: 4; }
+[data-tema="namorados"] .item:nth-child(10) { grid-column-start: 5; }
+
+/* ---------- Festa Junina: bandeirinhas no varal ---------- */
+[data-tema="junina"] .grade { gap: 52px 20px; align-items: start; }
+[data-tema="junina"] .item {
+  display: flex;
+  flex-direction: column-reverse; /* título em cima, junto ao varal */
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+[data-tema="junina"] .item::after { content: ""; position: absolute; top: -5px; left: -10px; right: -10px; height: 5px; background: #e7cf9d; }
+[data-tema="junina"] .item span { width: 100%; padding: 28px 6px 8px; background: #f2c230; color: #3d1c08; }
+[data-tema="junina"] .item:nth-child(4n + 2) span { background: #ff9a76; }
+[data-tema="junina"] .item:nth-child(4n + 3) span { background: #8fd694; }
+[data-tema="junina"] .item:nth-child(4n + 4) span { background: #8ecdf0; }
+[data-tema="junina"] .item img { border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 85%, 0 100%); }
+[data-tema="junina"] .item:nth-child(even) img { aspect-ratio: 3 / 4.6; }
+
+/* ---------- Pais: parede de quadros ---------- */
+[data-tema="pais"] .grade { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 190px; grid-auto-flow: dense; gap: 18px; }
+[data-tema="pais"] .item { padding: 0; border: 8px solid var(--borda); border-radius: 4px; box-shadow: 0 0 0 2px #5c3a21, 0 14px 28px var(--sombra); }
+[data-tema="pais"] .item::before { display: none; }
+[data-tema="pais"] .item img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 0; }
+[data-tema="pais"] .item span { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 8px; background: #fbf3e4ee; }
+[data-tema="pais"] .item:nth-child(1) { grid-area: 1 / 1 / span 2 / span 2; }
+[data-tema="pais"] .item:nth-child(2) { grid-area: 1 / 3; }
+[data-tema="pais"] .item:nth-child(3) { grid-area: 1 / 4; }
+[data-tema="pais"] .item:nth-child(4) { grid-area: 1 / 5 / span 2 / span 2; }
+[data-tema="pais"] .item:nth-child(5) { grid-area: 2 / 3 / auto / span 2; }
+[data-tema="pais"] .item:nth-child(6) { grid-area: 3 / 1 / auto / span 2; }
+[data-tema="pais"] .item:nth-child(7) { grid-area: 4 / 1; }
+[data-tema="pais"] .item:nth-child(8) { grid-area: 4 / 2; }
+[data-tema="pais"] .item:nth-child(9) { grid-area: 3 / 3 / span 2 / span 2; }
+[data-tema="pais"] .item:nth-child(10) { grid-area: 3 / 5 / span 2 / span 2; }
+
+/* ---------- Crianças: trenzinho ---------- */
+[data-tema="criancas"] .grade { grid-template-columns: repeat(6, 1fr); gap: 74px 16px; padding-bottom: 34px; }
+[data-tema="criancas"] .grade::before,
+[data-tema="criancas"] .grade:has(.item:nth-child(6))::after {
+  content: "";
+  grid-area: 1 / 1;
+  align-self: end;
+  aspect-ratio: 1;
+  margin: 0 -10px -38px 0;
+  background: var(--centro) center bottom / contain no-repeat;
+  transform: scaleX(-1);
+}
+[data-tema="criancas"] .grade:has(.item:nth-child(6))::after { grid-area: 2 / 1; }
+[data-tema="criancas"] .item:is(:nth-child(1), :nth-child(6)) { grid-column-start: 2; }
+[data-tema="criancas"] .item { --vagao: #ef476f; background: var(--vagao); border: 0; border-radius: 14px 14px 8px 8px; }
+[data-tema="criancas"] .item:nth-child(4n + 2) { --vagao: #ffb703; }
+[data-tema="criancas"] .item:nth-child(4n + 3) { --vagao: #06a77d; }
+[data-tema="criancas"] .item:nth-child(4n + 4) { --vagao: #118ab2; }
+[data-tema="criancas"] .item span { margin-top: 8px; padding: 4px 6px; border-radius: 8px; background: #fff; }
+[data-tema="criancas"] .item::after { /* rodas e trilho */
+  content: "";
+  position: absolute;
+  top: calc(100% - 6px);
+  left: -16px;
+  right: -16px;
+  height: 44px;
+  background:
+    radial-gradient(circle at center, #fff 0 6px, #073b4c 7px 18px, transparent 19px) 22% 0 / 40px 40px no-repeat,
+    radial-gradient(circle at center, #fff 0 6px, #073b4c 7px 18px, transparent 19px) 78% 0 / 40px 40px no-repeat,
+    linear-gradient(#8a5828, #8a5828) 0 100% / 100% 5px no-repeat;
+}
+
+/* ---------- Halloween: pendurados em teias ---------- */
+[data-tema="halloween"] .grade { gap: 60px 22px; align-items: start; }
+[data-tema="halloween"] .item {
+  --fio: 20px;
+  margin-top: var(--fio);
+  border-radius: 48% 52% 14px 14px / 22% 18% 14px 14px;
+  rotate: -1.5deg;
+}
+[data-tema="halloween"] .item:nth-child(even) { rotate: 2deg; }
+[data-tema="halloween"] .item:is(:nth-child(5n + 2), :nth-child(5n)) { --fio: 74px; }
+[data-tema="halloween"] .item:nth-child(5n + 3) { --fio: 40px; }
+[data-tema="halloween"] .item:nth-child(5n + 4) { --fio: 8px; }
+[data-tema="halloween"] .item::after { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: calc(var(--fio) + 40px); background: #e3d8f5a0; }
+[data-tema="halloween"] .item img { border-radius: 46% 54% 8px 8px / 20% 16% 8px 8px; }
+[data-tema="halloween"] .item::before { top: -32px; width: 52px; height: 52px; filter: drop-shadow(0 0 3px #ffb938); }
+
+/* ---------- Black Friday: vitrine com destaques ---------- */
+[data-tema="blackfriday"] .grade { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 18px; }
+[data-tema="blackfriday"] .item { padding: 0; border-radius: 6px; overflow: hidden; }
+[data-tema="blackfriday"] .item img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 0; }
+[data-tema="blackfriday"] .item span { position: absolute; left: 0; bottom: 14px; max-width: 88%; padding: 6px 26px 6px 14px; background: #ffd60a; color: #111; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+[data-tema="blackfriday"] .item::before { top: 8px; left: auto; right: 8px; translate: none; }
+[data-tema="blackfriday"] .item:nth-child(1) { grid-area: 1 / 1 / span 2 / span 2; }
+[data-tema="blackfriday"] .item:nth-child(10) { grid-area: 3 / 3 / span 2 / span 2; }
+
+/* ---------- Religioso: arcos de capela, mais altos no centro ---------- */
+[data-tema="religioso"] .grade { grid-template-columns: 1fr 1.15fr 1.4fr 1.15fr 1fr; gap: 50px 20px; align-items: end; }
+[data-tema="religioso"] .item { border: 3px double var(--borda); border-radius: 999px 999px 8px 8px; }
+[data-tema="religioso"] .item img { aspect-ratio: 5 / 8.4; border-radius: 999px 999px 2px 2px; }
+
+/* ---------- Primavera: flor (centro + 9 pétalas) ---------- */
+[data-tema="primavera"] .grade { display: block; position: relative; width: 100%; aspect-ratio: 1 / 1.04; container-type: inline-size; }
+[data-tema="primavera"] .item {
+  --ang: calc((var(--i) - 1) / max(var(--n) - 1, 1) * 360deg - 90deg);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22cqw;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  translate: calc(-50% + cos(var(--ang)) * 37.5cqw) calc(-50% + sin(var(--ang)) * 38cqw);
+}
+[data-tema="primavera"] .item:nth-child(1) { width: 36cqw; translate: -50% -50%; }
+[data-tema="primavera"] .item img { aspect-ratio: 1; border: 10px solid #ff9dbb; border-radius: 50%; box-shadow: 0 10px 22px var(--sombra); }
+[data-tema="primavera"] .item:nth-child(3n) img { border-color: #ffc65c; }
+[data-tema="primavera"] .item:nth-child(3n + 1) img { border-color: #b9a0f2; }
+[data-tema="primavera"] .item:nth-child(1) img { border-color: #ffd84d; }
+[data-tema="primavera"] .item span { position: absolute; left: 50%; bottom: 2%; max-width: 88%; translate: -50%; padding: 4px 14px; border-radius: 999px; background: #fff; box-shadow: 0 3px 10px var(--sombra); }
+
+/* ---------- Verão: boias nas ondas ---------- */
+[data-tema="verao"] .grade { gap: 34px 22px; padding: 20px 0 40px; align-items: start; }
+[data-tema="verao"] .item {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  margin-top: calc(sin((var(--i) + .5) * 72deg) * 26px);
+  margin-bottom: calc(sin((var(--i) + .5) * 72deg) * -26px);
+}
+[data-tema="verao"] .item img {
+  aspect-ratio: 1;
+  padding: 18px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 22deg, #e4572e 0 45deg, #fff 45deg 90deg);
+  box-shadow: 0 12px 24px var(--sombra);
+}
+[data-tema="verao"] .item:nth-child(even) img { background: repeating-conic-gradient(from 22deg, #1b9aaa 0 45deg, #fff 45deg 90deg); }
+[data-tema="verao"] .item span { width: fit-content; max-width: 100%; margin: 8px auto 0; padding: 4px 14px; border-radius: 999px; background: var(--cartao); }
+
+/* ---------- Outono: folhas ao vento ---------- */
+[data-tema="outono"] .grade { gap: 34px 24px; padding-bottom: 60px; align-items: start; }
+[data-tema="outono"] .item { border-radius: 6px 46% 6px 46% / 6px 34% 6px 34%; rotate: -3deg; }
+[data-tema="outono"] .item img { border-radius: 4px 44% 4px 44% / 4px 34% 4px 34%; }
+[data-tema="outono"] .item:is(:nth-child(5n + 2), :nth-child(5n + 4)) { margin-top: 50px; margin-bottom: -50px; }
+[data-tema="outono"] .item:nth-child(even) { rotate: 3deg; border-radius: 46% 6px 46% 6px / 34% 6px 34% 6px; }
+[data-tema="outono"] .item:nth-child(even) img { border-radius: 44% 4px 44% 4px / 34% 4px 34% 4px; }
+[data-tema="outono"] .item span { padding-inline: 30px; }
+
+/* ---------- Inverno: cristais de gelo (3-4-3) ---------- */
+[data-tema="inverno"] .grade { grid-template-columns: repeat(8, 1fr); gap: 10px 16px; }
+[data-tema="inverno"] .item { grid-column: auto / span 2; padding: 0; background: none; border: 0; box-shadow: none; filter: drop-shadow(0 8px 12px var(--sombra)); }
+[data-tema="inverno"] .item:is(:hover, :focus-visible) { box-shadow: none; }
+[data-tema="inverno"] .item::after, [data-tema="inverno"] .item img { clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+[data-tema="inverno"] .item::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(#fff, #8cc8ea); }
+[data-tema="inverno"] .item img { aspect-ratio: 1 / 1.14; border-radius: 0; scale: .93; }
+[data-tema="inverno"] .item::before { top: -14px; }
+[data-tema="inverno"] .item span { position: absolute; left: 50%; bottom: 19%; max-width: 80%; translate: -50%; padding: 4px 14px; border-radius: 999px; background: #fff; }
+[data-tema="inverno"] .item:is(:nth-child(1), :nth-child(8)) { grid-column-start: 2; }
+[data-tema="inverno"] .item:nth-child(4) { grid-column-start: 1; }
+[data-tema="inverno"] .item:nth-child(n + 4) { margin-top: -20%; }
+[data-tema="inverno"] .item:nth-child(n + 1) { pointer-events: none; }
+[data-tema="inverno"] .item :is(img, span) { pointer-events: auto; }
+
+/* ---------- Telas médias ---------- */
+@media (max-width: 900px) {
+  :is([data-tema="padrao"], [data-tema="carnaval"], [data-tema="junina"], [data-tema="halloween"], [data-tema="verao"], [data-tema="outono"]) .grade { grid-template-columns: repeat(3, 1fr); }
+  html:is([data-tema="carnaval"], [data-tema="verao"], [data-tema="outono"]) .item:nth-child(n) { margin: 0; }
+  [data-tema="pais"] .grade { grid-auto-rows: 130px; }
+  [data-tema="blackfriday"] .grade { grid-auto-rows: 180px; }
+}
+
+/* ---------- Celular: 2 colunas, mantendo as molduras de cada tema ---------- */
+@media (max-width: 640px) {
+  html[data-tema] .grade { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; gap: 36px 16px; aspect-ratio: auto; container-type: normal; padding: 0; }
+  html[data-tema] .grade::before, html[data-tema] .grade::after { display: none !important; }
+  html[data-tema] .grade .item:nth-child(n) { position: relative; left: auto; top: auto; grid-area: auto; width: auto; margin: 0; translate: none; }
+  html[data-tema="religioso"] .item img { aspect-ratio: 3 / 5; }
+  html[data-tema="halloween"] .item::after { display: none; }
+  html[data-tema="maes"] .grade .item { padding: 0 6px; }
+  html[data-tema="criancas"] .grade { gap: 64px 16px; padding-bottom: 34px; }
+  html:is([data-tema="pais"], [data-tema="blackfriday"]) .item img { position: static; height: auto; aspect-ratio: 3 / 4; }
+  /* Natal: ponta, 4 linhas de 2 e base */
+  html[data-tema="natal"] .grade .item:is(:nth-child(1), :nth-child(10)) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+}

@@ -1,4 +1,4 @@
-(function () {
+(async function () {
   "use strict";
 
   const POR_PAGINA = 10;
@@ -7,10 +7,18 @@
 
   // ---------- Dados ----------
   // window.IMAGENS vem de js/imagens.js (gerado por gerar-lista.ps1).
-  // Cada item pode ser uma string (caminho) ou { src, titulo }.
-  let imagens = (window.IMAGENS || []).map(function (it, i) {
+  // Cada item pode ser uma string (caminho) ou { src, titulo, descricao, valor }.
+  // O que foi salvo neste navegador pelo Admin tem preferência.
+  const salvos = await Armazem.lerLista().catch(function () { return undefined; });
+  let imagens = (salvos || window.IMAGENS || []).map(function (it, i) {
     if (typeof it === "string") it = { src: it };
-    return { src: it.src, titulo: it.titulo || nomeDoArquivo(it.src) || "Imagem " + (i + 1) };
+    return {
+      src: it.arquivo ? URL.createObjectURL(it.arquivo) : it.src,
+      titulo: it.titulo || nomeDoArquivo(it.nome || it.src) || "Imagem " + (i + 1),
+      descricao: it.descricao,
+      valor: it.valor,
+      temInfo: Boolean(it.titulo || it.descricao || it.valor != null)
+    };
   });
 
   // Sem imagens cadastradas: usa imagens de exemplo para demonstração.
@@ -49,6 +57,7 @@
     const itens = imagens.slice(inicio, inicio + POR_PAGINA);
 
     grade.innerHTML = "";
+    grade.style.setProperty("--n", itens.length); // usado pelos temas em círculo
     if (itens.length === 0) {
       grade.innerHTML = '<p class="vazio">Nenhuma imagem no catálogo.</p>';
     }
@@ -58,6 +67,7 @@
       botao.className = "item";
       botao.type = "button";
       botao.title = img.titulo;
+      botao.style.setProperty("--i", i);
       botao.innerHTML = '<img loading="lazy" alt=""><span></span>';
       botao.querySelector("img").src = img.src;
       botao.querySelector("img").alt = img.titulo;
@@ -157,9 +167,15 @@
       img.alt = imagens[i].titulo;
       img.draggable = false;
       slide.appendChild(img);
+      if (imagens[i].temInfo) {
+        slide.classList.add("com-info");
+        slide.appendChild(criarInfo(imagens[i]));
+      }
       const depois = Array.from(trilho.children).find(function (s) { return Number(s.dataset.indice) > i; });
       trilho.insertBefore(slide, depois || null);
     }
+
+    vis.classList.toggle("com-info", imagens[indice].temInfo === true);
 
     // Posiciona o trilho no slide atual.
     const posicao = indice - inicio;
@@ -171,6 +187,31 @@
     legenda.textContent = imagens[indice].titulo + " · página " + (Math.floor(indice / POR_PAGINA) + 1);
     btnAnterior.disabled = indice === 0;
     btnProxima.disabled = indice === imagens.length - 1;
+  }
+
+  // Título, descrição e valor ao lado da imagem.
+  function criarInfo(produto) {
+    const info = document.createElement("div");
+    info.className = "vis-info";
+    const incluir = function (tag, classe, texto) {
+      const el = document.createElement(tag);
+      el.className = classe;
+      el.textContent = texto;
+      info.appendChild(el);
+    };
+    incluir("h2", "vis-titulo", produto.titulo);
+    if (produto.descricao) incluir("p", "vis-descricao", produto.descricao);
+    if (produto.valor != null) {
+      incluir("p", "vis-valor", Number(produto.valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }));
+    }
+    return info;
+  }
+
+  // Descrição longa: rola o texto antes de passar de imagem.
+  function infoRolavel(alvo, direcao) {
+    const info = alvo.closest(".vis-info");
+    if (!info) return false;
+    return direcao > 0 ? info.scrollTop + info.clientHeight < info.scrollHeight - 1 : info.scrollTop > 0;
   }
 
   function passo(direcao) {
@@ -198,6 +239,7 @@
   // Rodinha do mouse: cada "giro" avança uma imagem.
   let acumulado = 0;
   vis.addEventListener("wheel", function (e) {
+    if (infoRolavel(e.target, e.deltaY)) return;
     e.preventDefault();
     acumulado += e.deltaY;
     if (Math.abs(acumulado) >= 40) {
@@ -218,7 +260,10 @@
 
   // Toque (celular/tablet): deslizar para cima/baixo.
   let toqueY = null;
-  vis.addEventListener("touchstart", function (e) { toqueY = e.touches[0].clientY; }, { passive: true });
+  vis.addEventListener("touchstart", function (e) {
+    const rola = infoRolavel(e.target, 1) || infoRolavel(e.target, -1);
+    toqueY = rola ? null : e.touches[0].clientY;
+  }, { passive: true });
   vis.addEventListener("touchend", function (e) {
     if (toqueY === null) return;
     const dy = toqueY - e.changedTouches[0].clientY;
